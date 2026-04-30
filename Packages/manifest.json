@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "com.unity.ai.assistant": "2.5.0-pre.2",
-    "com.unity.ai.generators": "1.7.0-pre.1",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.10",
     "com.unity.collab-proxy": "2.11.3",
@@ -47,6 +46,8 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "is.nurture.mcp": "https://github.com/nurture-tech/unity-mcp.git?path=packages/unity#v0.3.1",
+    "com.codemaestroai.advancedunitymcp": "https://github.com/codemaestroai/advanced-unity-mcp.git?path=Unity6"
   }
 }
