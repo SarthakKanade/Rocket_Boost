@@ -136,11 +136,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7929405534642115807}
-  - component: {fileID: 2123609288621912401}
   - component: {fileID: 3708239558576459878}
   - component: {fileID: 7366217012609443639}
   - component: {fileID: 5049597294643399719}
-  - component: {fileID: 7942427407267083015}
+  - component: {fileID: 7722633486977420587}
+  - component: {fileID: 4096119652978450876}
+  - component: {fileID: 1848201671896882810}
+  - component: {fileID: 9024517886230538510}
+  - component: {fileID: 3885938194291652987}
+  - component: {fileID: 7526998579378894605}
   m_Layer: 0
   m_Name: Player Rocket
   m_TagString: Untagged
@@ -171,106 +175,6 @@ Transform:
   - {fileID: 2898289258489268424}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2123609288621912401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2606088774129850770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce6b13817411ea54895b37e45e3dca70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  thrust:
-    m_Name: Thrust
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 6676aa98-e6cf-479d-8737-fdfd86218550
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 56e392cf-2e6e-4e6a-a76e-16447a33927d
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Thrust
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 185dc52d-84f3-45fa-aab6-245b7dac7bf8
-      m_Path: <Gamepad>/rightTrigger
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Thrust
-      m_Flags: 0
-    m_Flags: 0
-  rotation:
-    m_Name: Rotation
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 46e41e45-497d-47cd-9227-45593ca9af5f
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: Keyboard
-      m_Id: 49fa801f-d3ae-48e9-a559-6b150c6deb64
-      m_Path: 1DAxis
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 4
-    - m_Name: negative
-      m_Id: 13d0a9e1-1ca9-4cce-9a7b-61ed15214034
-      m_Path: <Keyboard>/leftArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: positive
-      m_Id: 905425ef-1eb6-4490-a96f-3ab21b8f8ac7
-      m_Path: <Keyboard>/rightArrow
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: Controller
-      m_Id: 9012cfdd-53ab-4196-8dc5-c1ba08a37d56
-      m_Path: 1DAxis
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 4
-    - m_Name: negative
-      m_Id: d6293ab0-f35e-4657-8859-bb52d3d14a33
-      m_Path: <Gamepad>/leftStick/left
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    - m_Name: positive
-      m_Id: c37d088d-f314-4671-b8ee-99f6c7f77987
-      m_Path: <Gamepad>/leftStick/right
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Rotation
-      m_Flags: 8
-    m_Flags: 0
-  thrustStrength: 3000
-  rotationStrength: 190
-  mainEngineSFX: {fileID: 8300000, guid: 0eeaffc68080d044b9456265b43179c0, type: 3}
-  mainEngineParticles: {fileID: 3664513053223409895}
-  rightThrustParticles: {fileID: 5063999263075573046}
-  leftThrustParticles: {fileID: 4842301225638033006}
 --- !u!54 &3708239558576459878
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -416,7 +320,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &7942427407267083015
+--- !u!114 &7722633486977420587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -425,14 +329,89 @@ MonoBehaviour:
   m_GameObject: {fileID: 2606088774129850770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da2e3c6a3672d004d8b0ee59b9c3528c, type: 3}
+  m_Script: {fileID: 11500000, guid: af1e6339585ea4cd481e910d609910a0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  levelLoadDelay: 2
-  successSFX: {fileID: 8300000, guid: 66c43f7f6c093b04897dc6e583a6251d, type: 3}
-  crashSFX: {fileID: 8300000, guid: 8f2fb1538d599434db9af695ad323fcb, type: 3}
-  successParticles: {fileID: 2479897535972305750}
-  crashParticles: {fileID: 3990720973872527448}
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Features.Heat.HeatSystem
+  featureToggles: {fileID: 11400000, guid: 52070f0881545416190bba0f238d945e, type: 2}
+  config: {fileID: 11400000, guid: 9b5f505a6b2f241fba5c8632f91fa06d, type: 2}
+  overheatEvent: {fileID: 11400000, guid: 7b8ff005e6cc44b1d9aa0bc339f3c1f7, type: 2}
+--- !u!114 &4096119652978450876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2606088774129850770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4b2b78bbd5bf4918876234b85fc69a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Features.Shield.ShieldSystem
+  featureToggles: {fileID: 11400000, guid: 52070f0881545416190bba0f238d945e, type: 2}
+  shieldConsumedEvent: {fileID: 11400000, guid: 09d015828682147c79e4f700f57801dd, type: 2}
+  levelStartedEvent: {fileID: 11400000, guid: 77350c8f8d9744682aac4c6825d1a2e0, type: 2}
+  maxCharges: 1
+  shieldBreakVFX: {fileID: 0}
+--- !u!114 &1848201671896882810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2606088774129850770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00648808e53ac4e179890a5601cf5040, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Player.RocketMotor
+  gameplayConstants: {fileID: 0}
+  thrustStrength: 20
+  rotationStrength: 100
+--- !u!114 &9024517886230538510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2606088774129850770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db7412b67b4764352abb0335c87366b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Player.RocketFeedback
+  mainEngineSFX: {fileID: 0}
+  mainEngineParticles: {fileID: 3664513053223409895}
+  rightThrustParticles: {fileID: 5063999263075573046}
+  leftThrustParticles: {fileID: 4842301225638033006}
+--- !u!114 &3885938194291652987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2606088774129850770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f16854a3e982444aaf5ed120fd9fcd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Input.InputReader
+  actionAsset: {fileID: -944628639613478452, guid: 59239408513a549e1be6464e87183307, type: 3}
+--- !u!114 &7526998579378894605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2606088774129850770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bba49287627d4054839eb77ef14d499, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Player.RocketController
+  inputReaderBehaviour: {fileID: 3885938194291652987}
+  motor: {fileID: 1848201671896882810}
+  feedback: {fileID: 9024517886230538510}
+  heatSystem: {fileID: 7722633486977420587}
 --- !u!1 &8808639830900158128
 GameObject:
   m_ObjectHideFlags: 0
@@ -622,11 +601,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4100699973242056, guid: 62198a3a5dbb64a4f9e1618929224faa, type: 3}
   m_PrefabInstance: {fileID: 2354239446078126152}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &2479897535972305750 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 198631066050499358, guid: 62198a3a5dbb64a4f9e1618929224faa, type: 3}
-  m_PrefabInstance: {fileID: 2354239446078126152}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3487260252557899163
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -786,11 +760,6 @@ PrefabInstance:
 --- !u!4 &3868041123616094594 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4436899185823514, guid: ab79a37535b979f48b6de56e3a0a5cb0, type: 3}
-  m_PrefabInstance: {fileID: 3864591774926075544}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &3990720973872527448 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 198204746014789312, guid: ab79a37535b979f48b6de56e3a0a5cb0, type: 3}
   m_PrefabInstance: {fileID: 3864591774926075544}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5417405251195332620

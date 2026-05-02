@@ -1,0 +1,28 @@
+{
+  "task_id": "ui_gen_rocketboost_full",
+  "created_at": "2026-04-30",
+  "output_type": "mixed",
+  "scenes": {
+    "splash": "Assets/Scenes/Splash.unity",
+    "main_menu": "Assets/Scenes/MainMenu.unity",
+    "levels": ["Assets/Scenes/Tunnel.unity", "Assets/Scenes/Pistons.unity", "Assets/Scenes/Over.unity"]
+  },
+  "prefabs": {
+    "hud": "Assets/Prefabs/UI/GameplayHUD.prefab",
+    "result_panel": "Assets/Prefabs/UI/ResultPanel.prefab"
+  },
+  "canvas_resolution": {"width": 1920, "height": 1080},
+  "text_system": "TextMeshPro",
+  "render_pipeline": "URP",
+  "blocking_confirmed": true,
+  "art_strategy": "blockout-with-procedural-gradients",
+  "level_names": ["Tunnel", "Pistons", "Over"],
+  "first_level_build_index": 2,
+  "build_order": [
+    "Assets/Scenes/Splash.unity",
+    "Assets/Scenes/MainMenu.unity",
+    "Assets/Scenes/Tunnel.unity",
+    "Assets/Scenes/Pistons.unity",
+    "Assets/Scenes/Over.unity"
+  ]
+}

@@ -27,9 +27,9 @@ namespace RocketBoost.Player
             }
         }
 
-        public void ApplyThrust()
+        public void ApplyThrust(float multiplier = 1f)
         {
-            rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
+            rb.AddRelativeForce(Vector3.up * thrustStrength * multiplier);
         }
 
         public void ApplyRotation(float rotationThisFrame)

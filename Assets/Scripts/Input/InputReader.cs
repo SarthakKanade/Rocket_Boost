@@ -6,22 +6,33 @@ namespace RocketBoost.Input
 {
     public class InputReader : MonoBehaviour, IPlayerInput
     {
-        [SerializeField] InputAction thrust;
-        [SerializeField] InputAction rotation;
+        [SerializeField] private InputActionAsset actionAsset;
+        
+        private InputAction thrustAction;
+        private InputAction rotationAction;
 
-        public bool IsThrusting => thrust.IsPressed();
-        public float RotationValue => rotation.ReadValue<float>();
+        public bool IsThrusting => thrustAction != null && thrustAction.IsPressed();
+public float RotationValue => rotationAction != null ? rotationAction.ReadValue<float>() : 0f;
+
+        private void Awake()
+        {
+            if (actionAsset != null)
+            {
+                thrustAction = actionAsset.FindAction("Thrust");
+                rotationAction = actionAsset.FindAction("Rotation");
+            }
+        }
 
         private void OnEnable()
         {
-            thrust.Enable();
-            rotation.Enable();
+            thrustAction?.Enable();
+            rotationAction?.Enable();
         }
 
         private void OnDisable()
         {
-            thrust.Disable();
-            rotation.Disable();
+            thrustAction?.Disable();
+            rotationAction?.Disable();
         }
     }
 }

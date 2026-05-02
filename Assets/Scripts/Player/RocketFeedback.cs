@@ -22,11 +22,14 @@ namespace RocketBoost.Player
 
         public void PlayThrustFeedback()
         {
-            if (!audioSource.isPlaying)
+            if (audioSource != null && !audioSource.isPlaying)
             {
-                audioSource.PlayOneShot(mainEngineSFX);
+                if (mainEngineSFX != null)
+                {
+                    audioSource.PlayOneShot(mainEngineSFX);
+                }
             }
-            if (!mainEngineParticles.isPlaying)
+            if (mainEngineParticles != null && !mainEngineParticles.isPlaying)
             {
                 mainEngineParticles.Play();
             }
@@ -34,8 +37,8 @@ namespace RocketBoost.Player
 
         public void StopThrustFeedback()
         {
-            audioSource.Stop();
-            mainEngineParticles.Stop();
+            if (audioSource != null) { audioSource.Stop(); }
+            if (mainEngineParticles != null) { mainEngineParticles.Stop(); }
         }
 
         public void PlayRotationFeedback(float rotationInput)
@@ -43,35 +46,35 @@ namespace RocketBoost.Player
             if (rotationInput < 0f)
             {
                 // Rotating right
-                if (!rightThrustParticles.isPlaying)
+                if (rightThrustParticles != null && !rightThrustParticles.isPlaying)
                 {
-                    leftThrustParticles.Stop();
-                    rightThrustParticles.Play();
+                    if (leftThrustParticles != null) { leftThrustParticles.Stop(); }
+                    if (rightThrustParticles != null) { rightThrustParticles.Play(); }
                 }
             }
             else if (rotationInput > 0f)
             {
                 // Rotating left
-                if (!leftThrustParticles.isPlaying)
+                if (leftThrustParticles != null && !leftThrustParticles.isPlaying)
                 {
-                    rightThrustParticles.Stop();
-                    leftThrustParticles.Play();
+                    if (rightThrustParticles != null) { rightThrustParticles.Stop(); }
+                    if (leftThrustParticles != null) { leftThrustParticles.Play(); }
                 }
             }
             else
             {
                 // No rotation input
-                rightThrustParticles.Stop();
-                leftThrustParticles.Stop();
+                if (rightThrustParticles != null) { rightThrustParticles.Stop(); }
+                if (leftThrustParticles != null) { leftThrustParticles.Stop(); }
             }
         }
 
         public void StopAllFeedback()
         {
-            audioSource.Stop();
-            mainEngineParticles.Stop();
-            rightThrustParticles.Stop();
-            leftThrustParticles.Stop();
+            if (audioSource != null) { audioSource.Stop(); }
+            if (mainEngineParticles != null) { mainEngineParticles.Stop(); }
+            if (rightThrustParticles != null) { rightThrustParticles.Stop(); }
+            if (leftThrustParticles != null) { leftThrustParticles.Stop(); }
         }
     }
 }

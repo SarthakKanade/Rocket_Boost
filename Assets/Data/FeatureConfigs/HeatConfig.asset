@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cdac540f90de4cf4ba9c72ee2ed0f84, type: 3}
+  m_Name: HeatConfig
+  m_EditorClassIdentifier: Assembly-CSharp::RocketBoost.Features.Heat.HeatConfig
+  heatGainPerSecond: 20
+  heatCoolPerSecond: 15
+  overdriveThreshold: 70
+  overheatThreshold: 100
+  overheatLockDuration: 1.5
+  overdriveThrustMultiplier: 1.1

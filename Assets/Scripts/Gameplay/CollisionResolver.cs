@@ -22,18 +22,25 @@ namespace RocketBoost.Gameplay
 
         void RespondToDebugKeys()
         {
-            if (UnityEngine.InputSystem.Keyboard.current.lKey.wasPressedThisFrame)
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard == null) { return; }
+
+            if (keyboard.lKey.wasPressedThisFrame)
             {
                 levelCompletedEvent?.Raise();
             }
-            else if (UnityEngine.InputSystem.Keyboard.current.cKey.wasPressedThisFrame)
+            else if (keyboard.cKey.wasPressedThisFrame)
             {
                 isCollidable = !isCollidable;
             }
         }
 
+        [Header("Features")]
+        [SerializeField] private RocketBoost.Features.Shield.ShieldSystem shieldSystem;
+
         private void OnCollisionEnter(Collision other)
         {
+            if (!enabled) { return; }
             if (stateMachine == null || stateMachine.CurrentState != GameState.Playing) { return; }
             if (!isCollidable) { return; }
 
@@ -46,9 +53,18 @@ namespace RocketBoost.Gameplay
                     levelCompletedEvent?.Raise();
                     break;
                 default:
-                    playerCrashedEvent?.Raise();
+                    if (shieldSystem != null && shieldSystem.TryAbsorbHit())
+                    {
+                        Debug.Log("Shield absorbed the hit!");
+                        // Optional: Play minor bounce or VFX here if needed, 
+                        // but ShieldSystem can also handle VFX via event.
+                    }
+                    else
+                    {
+                        playerCrashedEvent?.Raise();
+                    }
                     break;
             }
         }
-    }
+}
 }
